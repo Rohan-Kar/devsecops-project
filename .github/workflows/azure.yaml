@@ -20,6 +20,13 @@ jobs:
       ARM_USE_OIDC: true
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Azure login
         uses: azure/login@v2
@@ -41,5 +48,4 @@ jobs:
       - name: Terraform plan
         working-directory: azure/terraform
         run: terraform plan
-      
-      
+
