@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "hardcoded-secret-key"
+description = "Hardcoded SECRET_KEY value"
+regex = '''(?i)secret_key["'\]]*\s*=\s*["'][^"']{6,}["']'''
+keywords = ["secret_key"]
