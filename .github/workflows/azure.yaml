@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
 
 
-  permission:
-    id-token: write
-    contents: read
+permissions:
+  id-token: write
+  contents: read
 
 jobs:
   azure-login-test:
