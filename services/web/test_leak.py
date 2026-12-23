@@ -1,1 +1,0 @@
-SECRET_KEY = "dummy-test-value-123"
