@@ -41,7 +41,7 @@ resource "azurerm_kubernetes_cluster" "main" {
 
   default_node_pool {
     name                         = "system"
-    vm_size                      = "Standard_B2ms"
+    vm_size                      = "Standard_B2s_v2"
     node_count                   = 1
     max_pods                     = 110
     os_disk_size_gb              = 30
@@ -63,7 +63,7 @@ resource "azurerm_kubernetes_cluster_node_pool" "user" {
   #checkov:skip=CKV_AZURE_227:Encryption at host needs subscription feature registration; planned
   name                  = "user"
   kubernetes_cluster_id = azurerm_kubernetes_cluster.main.id
-  vm_size               = "Standard_B2ms"
+  vm_size               = "Standard_B2s_v2"
   node_count            = 1
   max_pods              = 110
   os_disk_size_gb       = 30
