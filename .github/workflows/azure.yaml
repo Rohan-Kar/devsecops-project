@@ -142,3 +142,6 @@ jobs:
 
       - name: ACR login
         run: az acr login --name rohandevsecopsacr
+
+      - name: Build image
+        run: docker build -t rohandevsecopsacr.azurecr.io/web:${{ github.sha }} services/web
