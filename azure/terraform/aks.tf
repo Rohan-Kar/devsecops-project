@@ -1,3 +1,5 @@
+
+data "azurerm_client_config" "current" {}
 variable "admin_ip" {
   type        = string
   description = "Your public IP in CIDR form, allowed to reach the AKS API server"
@@ -30,6 +32,7 @@ resource "azurerm_kubernetes_cluster" "main" {
 
   azure_active_directory_role_based_access_control {
     azure_rbac_enabled = true
+    tenant_id          = data.azurerm_client_config.current.tenant_id
   }
 
   key_vault_secrets_provider {
@@ -65,5 +68,5 @@ resource "azurerm_kubernetes_cluster_node_pool" "user" {
   max_pods              = 110
   os_disk_size_gb       = 30
   mode                  = "User"
-  
+
 }
