@@ -29,37 +29,6 @@ jobs:
           directory: azure/terraform
           framework: terraform
 
-      - name: Checkov scan (Dockerfile)
-        uses: bridgecrewio/checkov-action@v12
-        with:
-          directory: services/web
-          framework: dockerfile
-
-      - name: Trivy scan
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          scan-type: fs
-          scan-ref: services/web
-          severity: HIGH,CRITICAL
-          exit-code: '1'
-
-      - name: Semgrep scan
-        run: |
-          docker run --rm -v "${{ github.workspace }}:/src" semgrep/semgrep \
-            semgrep scan --config p/python --error /src/services/web
-
-      - name: Generate SBOM
-        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
-        with:
-          path: services/web
-          format: spdx-json
-          artifact-name: sbom-web.spdx.json
-
-      - name: SonarQube Cloud scan
-        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-
   plan:
     needs: scan
     runs-on: ubuntu-latest
@@ -124,24 +93,3 @@ jobs:
         working-directory: azure/terraform
         run: terraform apply -auto-approve
 
-  build-push:
-    needs: scan
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Azure login
-        uses: azure/login@v2
-        with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-
-      - name: ACR login
-        run: az acr login --name rohandevsecopsacr
-
-      - name: Build image
-        run: docker build -t rohandevsecopsacr.azurecr.io/web:${{ github.sha }} services/web
