@@ -46,6 +46,10 @@ resource "azurerm_kubernetes_cluster" "main" {
     max_pods                     = 110
     os_disk_size_gb              = 30
     only_critical_addons_enabled = true
+
+    upgrade_settings {
+      max_surge = "10%"
+    }
   }
 
   identity {
@@ -68,5 +72,9 @@ resource "azurerm_kubernetes_cluster_node_pool" "user" {
   max_pods              = 110
   os_disk_size_gb       = 30
   mode                  = "User"
+  
+  upgrade_settings {
+    max_surge = "10%"
+  }
 
 }
