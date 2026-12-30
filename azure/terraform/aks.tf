@@ -39,6 +39,11 @@ resource "azurerm_kubernetes_cluster" "main" {
     secret_rotation_enabled = true
   }
 
+  oms_agent {
+    log_analytics_workspace_id      = azurerm_log_analytics_workspace.main.id
+    msi_auth_for_monitoring_enabled = true
+  }
+
   default_node_pool {
     name                         = "system"
     vm_size                      = "Standard_B2s_v2"
